@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SocialPlatforms;
 
 public class LookAround : MonoBehaviour
 {
@@ -7,6 +8,7 @@ public class LookAround : MonoBehaviour
     [SerializeField] private Transform playerTransform;
     [SerializeField] private InputActionReference controls;
     [SerializeField] private float rotationspeed;
+    [SerializeField] private float smoothness;
 
     Vector2 angles = new Vector2(0f, 0f);
     void Update()
@@ -26,6 +28,6 @@ public class LookAround : MonoBehaviour
         transform.localRotation = Quaternion.Euler(cameraRotation);
         playerTransform.rotation = Quaternion.Euler(playerRotation);
 
-        transform.position = playerTransform.position;
+        transform.position = Vector3.Lerp(transform.position, playerTransform.position, smoothness * Time.deltaTime);
     }
 }
